@@ -10,13 +10,14 @@ class GeocodingService {
   final String language;
   final Map<String, dynamic>? additionalQueryParameters;
   final String? countryFilter;
-
+  final String? prefixPath;
   const GeocodingService({
     required this.nominatimHost,
     required this.userAgent,
     this.language = 'en',
     this.additionalQueryParameters,
     this.countryFilter,
+    this.prefixPath,
   });
 
   /// Gets proper HTTP headers for Nominatim API requests
@@ -55,8 +56,7 @@ class GeocodingService {
         queryParameters.addAll(additionalQueryParameters!);
       }
 
-      final uri = Uri.https(nominatimHost, '/reverse', queryParameters);
-
+      final uri = Uri.https(nominatimHost, '${prefixPath ?? ''}/reverse', queryParameters);
       final response = await client
           .get(
             uri,

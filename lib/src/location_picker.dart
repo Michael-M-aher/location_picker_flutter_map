@@ -170,6 +170,19 @@ class FlutterLocationPicker extends StatefulWidget {
   /// ```
   final String nominatimHost;
 
+    /// **OPTIONAL** - Custom Nominatim server hostname
+  ///
+  /// Some custom providers require a custom prefix path for their API.
+  /// E.g. locationIQ requires a `/v1` prefix path to construct
+  /// https://us1.locationiq.com/v1/reverse
+  ///
+  /// **Default**: null
+  ///
+  /// Example:
+  /// ```dart
+  ///  nominatimPrefixPath : '/v1',
+  /// ```
+  final String? nominatimPrefixPath;
   /// **OPTIONAL** - Additional query parameters for Nominatim requests
   ///
   /// Add custom parameters or override defaults for geocoding requests.
@@ -431,6 +444,7 @@ class FlutterLocationPicker extends StatefulWidget {
 
     // Nominatim configuration
     this.nominatimHost = 'nominatim.openstreetmap.org',
+    this.nominatimPrefixPath,
     this.nominatimAdditionalQueryParameters,
     this.nominatimZoomLevel,
     this.countryFilter,
@@ -549,6 +563,7 @@ class FlutterLocationPicker extends StatefulWidget {
 
     // Nominatim configuration
     this.nominatimHost = 'nominatim.openstreetmap.org',
+    this.nominatimPrefixPath,
     this.nominatimAdditionalQueryParameters,
     this.nominatimZoomLevel,
     this.countryFilter,
@@ -860,6 +875,7 @@ class _FlutterLocationPickerState extends State<FlutterLocationPicker>
   void _initializeServices() {
     _geocodingService = GeocodingService(
       nominatimHost: widget.nominatimHost,
+      prefixPath: widget.nominatimPrefixPath,
       userAgent: widget.userAgent,
       language: _mapConfig.mapLanguage,
       additionalQueryParameters: widget.nominatimAdditionalQueryParameters,
