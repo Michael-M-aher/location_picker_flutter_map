@@ -3,6 +3,8 @@
 * **UPDATE**: Migrated from the deprecated `package:flutter/material.dart` to `package:material_ui/material_ui.dart`
 * **UPDATE**: Bumped `latlong2` to `^0.10.1`
 * **FIXED**: Select-location button label no longer overflows on narrow widths
+* **FIXED**: `trackMyPosition` now works together with `initPosition`, as documented: the map starts at `initPosition` and then moves to the user's location
+* **NEW**: The my-location button shows a progress indicator and ignores taps while the position is being fetched
 * **EXAMPLE**: Migrated web bootstrap to `flutter_bootstrap.js` and replaced the stale counter test with a smoke test
 
 
