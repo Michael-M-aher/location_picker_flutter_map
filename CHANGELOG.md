@@ -1,3 +1,11 @@
+## 5.0.0
+* **BREAKING**: Requires Flutter `>=3.47.0` / Dart `^3.13.0` (tested on Flutter 3.50.1)
+* **UPDATE**: Migrated from the deprecated `package:flutter/material.dart` to `package:material_ui/material_ui.dart`
+* **UPDATE**: Bumped `latlong2` to `^0.10.1`
+* **FIXED**: Select-location button label no longer overflows on narrow widths
+* **EXAMPLE**: Migrated web bootstrap to `flutter_bootstrap.js` and replaced the stale counter test with a smoke test
+
+
 ## 4.1.0
 * **UPDATE**: Removed deprecated `flutter_map_cancellable_tile_provider` package and replaced it with built-in `NetworkTileProvider` from `flutter_map`
 * **FIXED**: Resolved minor bugs and improved overall stability

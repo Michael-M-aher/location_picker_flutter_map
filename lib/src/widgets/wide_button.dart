@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WideButton extends StatelessWidget {
   const WideButton(
@@ -42,9 +42,12 @@ class WideButton extends StatelessWidget {
                 leadingIcon!,
                 const SizedBox(width: 10),
               ],
-              Text(
-                text,
-                style: textStyle,
+              Flexible(
+                child: Text(
+                  text,
+                  style: textStyle,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           ),

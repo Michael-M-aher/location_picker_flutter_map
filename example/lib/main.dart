@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:location_picker_flutter_map/location_picker_flutter_map.dart';
 
 void main() => runApp(const MyApp());

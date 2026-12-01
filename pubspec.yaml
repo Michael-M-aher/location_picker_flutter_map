@@ -1,18 +1,20 @@
 name: location_picker_flutter_map
 description: Package that provides Place search and Location picker for flutter maps with a lot of customizations using Open Street Map
-version: 4.1.0
+version: 5.0.0
 homepage: https://github.com/Michael-M-aher/location_picker_flutter_map
 
 environment:
-  sdk: ^3.4.0
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.12.0
   flutter_map: ^8.2.1
   http: ^1.5.0
   intl: ^0.20.2
-  latlong2: ^0.9.1
+  latlong2: ^0.10.1
   url_launcher: ^6.3.2
   flutter_map_location_marker: ^10.1.0
   geolocator: ^14.0.2
