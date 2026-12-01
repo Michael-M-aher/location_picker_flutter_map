@@ -651,6 +651,7 @@ class _FlutterLocationPickerState extends State<FlutterLocationPicker>
   List<OSMdata> _searchOptions = <OSMdata>[];
   LatLong _currentPosition = const LatLong(30.0443879, 31.2357257);
   bool _isLoading = true;
+  bool _isLocating = false;
 
   @override
   void initState() {
@@ -892,12 +893,15 @@ class _FlutterLocationPickerState extends State<FlutterLocationPicker>
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       try {
         if (widget.initPosition != null) {
+          // Show the initial position right away, even if we are about to
+          // move to the user's location.
           _currentPosition = widget.initPosition!;
           await _handleLocationChanged(_currentPosition);
           _setLoadingState(false);
-        } else if (widget.trackMyPosition) {
+        }
+        if (widget.trackMyPosition) {
           await _trackCurrentPosition();
-        } else {
+        } else if (widget.initPosition == null) {
           await _handleLocationChanged(_currentPosition);
           _setLoadingState(false);
         }
@@ -1028,6 +1032,8 @@ class _FlutterLocationPickerState extends State<FlutterLocationPicker>
 
   /// Handles location button press
   Future<void> _handleLocationButtonPress() async {
+    if (_isLocating) return;
+    setState(() => _isLocating = true);
     try {
       final permissionService = PermissionService(context);
       await permissionService.checkAndRequestLocationPermission();
@@ -1037,6 +1043,8 @@ class _FlutterLocationPickerState extends State<FlutterLocationPicker>
       await _handleLocationChanged(position);
     } catch (e) {
       _onError(e is Exception ? e : Exception(e.toString()));
+    } finally {
+      if (mounted) setState(() => _isLocating = false);
     }
   }
 
@@ -1239,11 +1247,23 @@ class _FlutterLocationPickerState extends State<FlutterLocationPicker>
             : 0,
         shape: _controlsConfig.buttonShape ?? const CircleBorder(),
         backgroundColor: _controlsConfig.locationButtonBackgroundColor,
-        onPressed: _handleLocationButtonPress,
-        child: Icon(
-          _controlsConfig.locationIcon,
-          color: _controlsConfig.locationButtonsColor,
-        ),
+        onPressed: _isLocating ? null : _handleLocationButtonPress,
+        child: _isLocating
+            ? SizedBox.square(
+                dimension: (_controlsConfig.locationButtonSize ?? 56) * 0.45,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: _controlsConfig.locationButtonsColor ??
+                      Theme.of(context)
+                          .floatingActionButtonTheme
+                          .foregroundColor ??
+                      Theme.of(context).colorScheme.onPrimaryContainer,
+                ),
+              )
+            : Icon(
+                _controlsConfig.locationIcon,
+                color: _controlsConfig.locationButtonsColor,
+              ),
       ),
     );
   }

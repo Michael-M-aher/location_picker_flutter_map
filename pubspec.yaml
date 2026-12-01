@@ -20,6 +20,8 @@ dependencies:
   geolocator: ^14.0.2
   
 dev_dependencies:
+  geolocator_platform_interface: ^4.4.1
+  plugin_platform_interface: ^2.1.8
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
